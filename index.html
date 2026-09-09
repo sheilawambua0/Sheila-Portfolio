@@ -1,347 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sheila Wambua - Software Engineer</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
-
-  :root{
-    --bg: #F2F7F0;
-    --ink: #2B2140;
-    --ink-soft: #5B5470;
-    --coral: #FF6B5E;
-    --teal: #2F9E93;
-    --yellow: #F0B429;
-    --lavender: #8B7CD8;
-    --card-bg: #FFFFFF;
-  }
-
-  *{ box-sizing: border-box; }
-  html{ scroll-behavior: smooth; }
-
-  body{
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Inter', sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-
-  a{ color: var(--teal); }
-  a:focus-visible, button:focus-visible, .card:focus-visible{ outline: 3px solid var(--lavender); outline-offset: 3px; }
-
-  h1, h2, h3{ font-family: 'Space Grotesk', sans-serif; }
-
-  .wrap{ max-width: 880px; margin: 0 auto; padding: 0 28px; position: relative; }
-
-  .blob{
-    position: absolute;
-    border-radius: 50%;
-    z-index: 0;
-    opacity: 0.55;
-  }
-
-  header{
-    position: relative;
-    padding: 76px 0 50px;
-    overflow: visible;
-  }
-  header .blob-1{ width: 130px; height: 130px; background: var(--yellow); top: -20px; right: 40px; opacity: 0.5; }
-  header .blob-2{ width: 90px; height: 90px; background: var(--coral); bottom: 10px; right: 140px; opacity: 0.35; }
-
-  .greeting{
-    font-size: 17px;
-    color: var(--ink-soft);
-    margin: 0 0 6px;
-    position: relative; z-index: 1;
-  }
-  h1{
-    font-size: clamp(38px, 6.5vw, 58px);
-    font-weight: 700;
-    margin: 0 0 16px;
-    line-height: 1.05;
-    position: relative; z-index: 1;
-  }
-  h1 .swirl{
-    position: relative;
-    display: inline-block;
-  }
-  h1 .swirl::after{
-    content: "";
-    position: absolute;
-    left: -2%;
-    right: -2%;
-    bottom: 2px;
-    height: 14px;
-    background: var(--lavender);
-    opacity: 0.35;
-    border-radius: 6px;
-    z-index: -1;
-    transform: rotate(-1deg);
-  }
-  .role{
-    font-size: 18px;
-    color: var(--ink-soft);
-    max-width: 56ch;
-    margin: 0 0 24px;
-    position: relative; z-index: 1;
-  }
-  .pill-row{ display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
-  .pill{
-    font-size: 13px;
-    font-weight: 600;
-    padding: 7px 14px;
-    border-radius: 100px;
-    background: var(--card-bg);
-    border: 2px solid var(--ink);
-    box-shadow: 3px 3px 0 var(--ink);
-  }
-
-  nav{
-    display: flex;
-    gap: 8px;
-    padding: 10px 0 40px;
-    flex-wrap: wrap;
-    position: relative; z-index: 1;
-  }
-  nav a{
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    color: var(--ink);
-    text-decoration: none;
-    padding: 8px 16px;
-    border-radius: 100px;
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-  nav a:hover{ background: var(--ink); color: var(--bg); }
-
-  section{ padding: 46px 0; position: relative; }
-
-  .section-head{
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin: 0 0 28px;
-  }
-  .section-head .dot{
-    width: 12px; height: 12px; border-radius: 50%;
-    display: inline-block;
-  }
-  .section-head h2{ font-size: 26px; font-weight: 700; margin: 0; }
-
-  #about p{ max-width: 62ch; font-size: 16.5px; }
-
-  .gallery{
-    display: grid;
-    gap: 26px;
-  }
-  .card{
-    background: var(--card-bg);
-    border: 2px solid var(--ink);
-    border-radius: 18px;
-    padding: 26px 26px 22px;
-    position: relative;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .card:nth-child(1){ transform: rotate(-1.4deg); }
-  .card:nth-child(2){ transform: rotate(1deg); }
-  .card:nth-child(3){ transform: rotate(-0.8deg); }
-  .card:hover{ transform: rotate(0deg) translateY(-4px); }
-
-  .card-1{ box-shadow: 6px 6px 0 var(--coral); }
-  .card-1:hover{ box-shadow: 9px 9px 0 var(--coral); }
-  .card-2{ box-shadow: 6px 6px 0 var(--teal); }
-  .card-2:hover{ box-shadow: 9px 9px 0 var(--teal); }
-  .card-3{ box-shadow: 6px 6px 0 var(--yellow); }
-  .card-3:hover{ box-shadow: 9px 9px 0 var(--yellow); }
-
-  .card-icon{
-    width: 44px; height: 44px;
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 14px;
-  }
-  .card-icon svg{ width: 22px; height: 22px; }
-  .icon-1{ background: var(--coral); }
-  .icon-2{ background: var(--teal); }
-  .icon-3{ background: var(--yellow); }
-
-  .card h3{ font-size: 21px; margin: 0 0 8px; }
-  .card p{ margin: 0 0 14px; color: var(--ink-soft); font-size: 15px; max-width: 52ch; }
-  .tag-row{ display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-  .tag{
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 100px;
-    background: var(--bg);
-    border: 1.5px solid var(--ink);
-  }
-  .card-link{
-    margin-left: auto;
-    font-weight: 600;
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
-  .skill-cloud{ display: flex; flex-wrap: wrap; gap: 10px; }
-  .skill-pill{
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
-    padding: 9px 16px;
-    border-radius: 100px;
-    color: var(--ink);
-  }
-  .skill-pill.c1{ background: #FFD9D4; }
-  .skill-pill.c2{ background: #CFEFEA; }
-  .skill-pill.c3{ background: #FBE8B8; }
-  .skill-pill.c4{ background: #E3DCFA; }
-
-  #contact p{ max-width: 54ch; color: var(--ink-soft); }
-  .contact-row{
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-top: 22px;
-  }
-  .contact-btn{
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 15px;
-    color: var(--ink);
-    text-decoration: none;
-    padding: 12px 20px;
-    border-radius: 100px;
-    border: 2px solid var(--ink);
-    background: var(--card-bg);
-    box-shadow: 4px 4px 0 var(--ink);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .contact-btn:hover{ transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); text-decoration: none; }
-
-  footer{
-    padding: 30px 0 56px;
-    font-size: 13px;
-    color: var(--ink-soft);
-  }
-
-  ::selection{ background: var(--lavender); color: #fff; }
-
-  @media (prefers-reduced-motion: reduce){
-    *{ transition: none !important; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sheila Wambua | Software Engineering Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+  <div class="site-shell">
 
-<div class="wrap">
+    <header id="home" class="hero-section">
+      <nav class="nav">
+        <a href="#home" class="logo">Sheila<span>.</span></a>
 
-  <header>
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <p class="greeting">Hey, I'm</p>
-    <h1><span class="swirl">Sheila Wambua</span></h1>
-    <p class="role">A software engineering student who likes making sure things actually work — from testing checkout flows to teaching machines to spot a customer about to walk away.</p>
-    <div class="pill-row">
-      <span class="pill">🎓 Software Engineering Student</span>
-      <span class="pill">✅ Open to internships</span>
-    </div>
-  </header>
-
-  <nav>
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#contact">Say hi</a>
-  </nav>
-
-  <section id="about">
-    <div class="section-head"><span class="dot" style="background:var(--lavender)"></span><h2>A bit about me</h2></div>
-    <p>I care about the unglamorous parts of building software — the tests nobody notices until they catch something, the documentation that saves someone a headache later. I also enjoy the other side of the coin: building the models and products that those tests protect. Outside of my own projects, I help classmates turn their research into clear, well-formatted presentations and documents.</p>
-  </section>
-
-  <section id="projects">
-    <div class="section-head"><span class="dot" style="background:var(--coral)"></span><h2>Things I've built</h2></div>
-    <div class="gallery">
-
-      <div class="card card-1">
-        <div class="card-icon icon-1">
-          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        <div class="navlinks">
+          <a href="#about">About</a>
+          <a href="#journey">Resume</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
         </div>
-        <h3>Customer Churn Prediction</h3>
-        <p>A machine learning project that predicts which customers are likely to stop using a product — the idea being that if you can spot the warning signs early, you can actually do something about it. [Add: dataset, model/algorithm used, and what you found.]</p>
-        <div class="tag-row">
-          <span class="tag">Machine Learning</span>
-          <span class="tag">[Python / your tools]</span>
-          <span class="card-link"><a href="#">[add repo link →]</a></span>
+      </nav>
+
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">HELLO!</p>
+
+          <h1>
+            I'm
+            <span class="accent-name">Sheila Wambua<br>Wambua</span>
+            <span class="role">A Software<br>Engineer</span>
+          </h1>
+
+          <p class="hero-text">
+            I'm a <strong>Software Engineering student</strong> building modern,
+            useful and reliable software while growing my skills in web development,
+            machine learning and software testing.
+          </p>
+
+          <div class="buttons">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn secondary" href="#contact">Contact Me</a>
+          </div>
         </div>
-      </div>
 
-      <div class="card card-2">
-        <div class="card-icon icon-2">
-          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>
-        </div>
-        <h3>Menovy Ventures</h3>
-        <p>A website — or maybe a web app, jury's still out — built for Menovy Ventures. [Add: what the business does, your role in building it, and the tech behind it.]</p>
-        <div class="tag-row">
-          <span class="tag">Web app or website — you decide!</span>
-          <span class="card-link"><a href="#">[add live link →]</a></span>
-        </div>
-      </div>
+        <div class="hero-art" aria-label="Portfolio illustration">
+          <div class="glow"></div>
+          <div class="hero-art">
+    <div class="glow"></div>
 
-      <div class="card card-3">
-        <div class="card-icon icon-3">
-          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-        </div>
-        <h3>E-Commerce Checkout Validation</h3>
-        <p>Group project for Software Verification &amp; Validation (SWE3050). I wrote the Scope of Testing and Testing Strategy sections of the validation plan for an e-commerce checkout flow.</p>
-        <div class="tag-row">
-          <span class="tag">Test Planning</span>
-          <span class="tag">SWE3050</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="skills">
-    <div class="section-head"><span class="dot" style="background:var(--teal)"></span><h2>Skills</h2></div>
-    <div class="skill-cloud">
-      <span class="skill-pill c1">Software Testing &amp; QA</span>
-      <span class="skill-pill c2">Machine Learning</span>
-      <span class="skill-pill c3">Technical Documentation</span>
-      <span class="skill-pill c4">[Language, e.g. Python]</span>
-      <span class="skill-pill c1">[Language, e.g. Java]</span>
-      <span class="skill-pill c2">[Web dev tool]</span>
-      <span class="skill-pill c3">Git &amp; GitHub</span>
-      <span class="skill-pill c4">Presentation Design</span>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="section-head"><span class="dot" style="background:var(--yellow)"></span><h2>Say hi</h2></div>
-    <p>Open to internships and collaborations — I'd love to hear from you.</p>
-    <div class="contact-row">
-      <a class="contact-btn" href="mailto:your.email@example.com">✉️ Email</a>
-      <a class="contact-btn" href="https://github.com/yourusername" target="_blank" rel="noopener">🐙 GitHub</a>
-      <a class="contact-btn" href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">💼 LinkedIn</a>
-    </div>
-  </section>
-
-  <footer>
-    &copy; 2026 Sheila Wambua. Built and shipped from GitHub.
-  </footer>
-
+    <img
+        src="Images/BITMOJI OF me.png"
+        alt="Sheila Avatar"
+        class="avatar-image">
 </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
 
+    <main>
+      <section id="about" class="section">
+        <div class="section-label">01 — About me</div>
+        <h2 class="section-title">Curious by default.</h2>
+
+        <div class="about-grid">
+          <div>
+            <p class="intro">
+              I care about making software understandable, useful and reliable.
+              I enjoy testing how things behave, documenting what I learn,
+              building practical projects and turning complicated information
+              into clear presentations and documents.
+            </p>
+            <p class="intro">
+              Right now, I'm growing my skills in programming, networking,
+              machine learning and software verification while looking for
+              opportunities to gain real-world experience.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <span class="card-label">CURRENTLY...</span>
+            <h3>Learning. Building. Applying. Repeating.</h3>
+            <p>✨ One project at a time.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section projects-section">
+        <div class="section-label">02 — Selected work</div>
+        <h2 class="section-title">Things I've worked on.</h2>
+
+        <div class="projects">
+          <article class="project">
+            <span class="project-number">PROJECT / 01</span>
+            <h3>Customer Churn Prediction</h3>
+            <p>
+              A machine-learning project focused on predicting which customers
+              may stop using a product by identifying patterns in customer data.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Data</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <span class="project-number">PROJECT / 02</span>
+            <h3>Menovy Ventures</h3>
+            <p>
+              A website/web application project created for Menovy Ventures,
+              helping me build practical experience in web development and UI.
+            </p>
+            <div class="tags">
+              <span class="tag">Web Development</span>
+              <span class="tag">UI</span>
+              <span class="tag">Team Project</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <span class="project-number">PROJECT / 03</span>
+            <h3>E-Commerce Checkout Validation</h3>
+            <p>
+              A Software Verification &amp; Validation project involving a group
+              validation plan, testing scope and testing strategy for an
+              e-commerce checkout flow.
+            </p>
+            <div class="tags">
+              <span class="tag">Software Testing</span>
+              <span class="tag">QA</span>
+              <span class="tag">SWE3050</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="section">
+        <div class="section-label">03 — My toolkit</div>
+        <h2 class="section-title">Skills I'm building.</h2>
+
+        <div class="skills">
+          <span class="skill">Python</span>
+          <span class="skill">HTML / CSS</span>
+          <span class="skill">C++</span>
+          <span class="skill">Software Testing &amp; QA</span>
+          <span class="skill">Machine Learning</span>
+          <span class="skill">Computer Networking</span>
+          <span class="skill">Git &amp; GitHub</span>
+          <span class="skill">Cisco Packet Tracer</span>
+          <span class="skill">Technical Documentation</span>
+          <span class="skill">Microsoft Office</span>
+          <span class="skill">Presentation Design</span>
+          <span class="skill">Problem Solving</span>
+        </div>
+      </section>
+
+      <section id="journey" class="section">
+        <div class="section-label">04 — Resume</div>
+        <h2 class="section-title">My journey so far.</h2>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-year">NOW</span>
+            <div class="timeline-dot"></div>
+            <div>
+              <h3>Software Engineering Student</h3>
+              <p>Building my foundation through coursework, practical projects and lots of figuring things out.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-year">WORK</span>
+            <div class="timeline-dot"></div>
+            <div>
+              <h3>Library Work-Study</h3>
+              <p>Customer service, technical library services, cataloging, records and supporting students.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-year">SERVICE</span>
+            <div class="timeline-dot"></div>
+            <div>
+              <h3>Community Service Volunteer</h3>
+              <p>Contributing at Happy Life Children's Home and learning the value of teamwork and service.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact-section">
+        <div class="contact-card">
+          <div class="section-label">05 — Contact</div>
+          <h2 class="section-title">Let's build something cool.</h2>
+          <p class="intro">
+            I'm open to internship opportunities, collaborations and learning
+            experiences. If you have an opportunity or just want to say hi,
+            my inbox is open.
+          </p>
+
+          <div class="buttons">
+            <a class="btn primary" href="mailto:your.email@example.com">Email Me</a>
+            <a class="btn secondary" href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn secondary" href="https://www.linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span data-year></span> Sheila Wambua</span>
+      <span>Built with curiosity + caffeine ☕</span>
+    </footer>
+
+    <div class="bottom-dock" aria-label="Quick navigation">
+      <a href="#home" title="Home" aria-label="Home">⌂</a>
+      <a href="#about" title="About" aria-label="About">♙</a>
+      <a href="#projects" title="Projects" aria-label="Projects">□</a>
+      <a href="#contact" title="Contact" aria-label="Contact">✉</a>
+      <span class="dock-dot"></span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
